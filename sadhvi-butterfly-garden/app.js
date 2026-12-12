@@ -168,12 +168,14 @@
     $(".emerge", g).innerHTML = butterfly(PALETTES[0]);
     const input = $("#gate-input"), msg = $(".gate-msg", g);
     const ok = new Set(C.gate.answers.map(norm));
-    let tries = 0;
+    let tries = 0, opening = false;
     $("#gate-form").addEventListener("submit", (e) => {
       e.preventDefault();
+      if (opening) return;
       const v = norm(input.value);
       if (!v) return;
       if (ok.has(v)) {
+        opening = true;
         input.blur(); msg.textContent = "It's you. Welcome in.";
         $(".cocoon", g).classList.add("open"); $(".emerge", g).classList.add("go");
         if (audioOK.bg) play(bgA);
@@ -189,7 +191,10 @@
   }
 
   /* ---------- build the garden ---------- */
+  let gardenBuilt = false;
   function enterGarden(fromGate) {
+    if (gardenBuilt) return;
+    gardenBuilt = true;
     document.body.classList.remove("locked");
     $("#garden").hidden = false;
     if (!fromGate) {
