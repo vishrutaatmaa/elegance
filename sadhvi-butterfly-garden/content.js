@@ -114,7 +114,7 @@ window.CONTENT = {
     {
       date: "October nights",
       title: "Calls that ate the clock",
-      text: "I'm very calculative with time. With you, I just want to stay right there.",
+      text: "Hours on call that feel like minutes. I never want to hang up.",
       photos: ["assets/photos/laughing-pearls.jpg", "assets/photos/giggles.jpg"],
     },
     {
