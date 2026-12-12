@@ -272,6 +272,24 @@ window.CONTENT = {
     finale:     { src: "music/perfect.mp3",            title: "Perfect" },
   },
 
+  /* ---------- 10b. MY BIRTHDAY WISH FOR HER ----------
+     Appears right after the candles are blown out, above the letter.
+     One line per item in the list.                               */
+  wish: {
+    kicker: "you made your wish. here's mine for you.",
+    title: "My wish for you, at eighteen",
+    lines: [
+      "I wish that this year showers you with everything you want that is good for you, and more than you can even imagine.",
+      "I wish things come to you easily, the way good things should.",
+      "I wish you the architect's life you dream of. Your own firm one day, your name on the door, buildings that started as a sketch in your head. You must, and you will.",
+      "I wish you the courage to beat every \"what if not\". Those fears are loud, but you are stronger. Try anyway. You'll surprise yourself.",
+      "I wish your mum is always happy and always proud of you. You care for your family no matter what, and that is one of the most beautiful things about you. You're a keeper, Sadhvi. A real one.",
+      "I wish you growth, success, and so much happiness. The kind that makes your cheeks hurt.",
+      "And whatever we discover along the way, I'll stick by you. Every step.",
+    ],
+    closing: "Happy 18th. This is my most genuine wish, from the bottom of my heart.",
+  },
+
   /* ---------- 11. THE LONG LETTER ----------
      One paragraph per line in the list.                          */
   letter: {

@@ -182,7 +182,7 @@ h3 { font-size: 1.618rem; }
 
 /* timeline: a gold vine down the page */
 .timeline { list-style: none; padding: 0; margin: var(--s3) 0 0; position: relative; text-align: left; }
-.timeline::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--gold-hi), var(--gold), var(--azure), var(--gold)); opacity: .7; }
+.timeline::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--gold-hi), var(--gold), var(--azure), var(--gold)); opacity: .7; margin-top: var(--s0); }
 .stop { position: relative; padding: 0 0 var(--s4) 56px; }
 .stop .marker { position: absolute; left: 0; top: -4px; width: 38px; height: 38px; }
 .stop .date { font-family: var(--hand); font-size: 1.3rem; color: var(--sky); }
@@ -284,6 +284,17 @@ h3 { font-size: 1.618rem; }
 .cake-actions { display: flex; gap: var(--s0); justify-content: center; flex-wrap: wrap; }
 .cake-msg { font-family: var(--hand); font-size: 1.45rem; color: var(--gold-hi); min-height: 1.6em; }
 
+/* birthday wish */
+.wish { margin: 0 auto var(--s4); padding: var(--s3) var(--s2); border-radius: 24px; text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #2a5bb866, transparent 70%), #ffffff0b; box-shadow: 0 0 0 1px #d9b45a88 inset, 0 0 60px #d9b45a22; }
+.wish h2 { margin-bottom: var(--s2); }
+.wish-list { list-style: none; padding: 0; margin: 0; }
+.wish-list li { position: relative; font-family: var(--serif); font-size: 1.28rem; line-height: 1.5; color: var(--mist); padding: 0 0 var(--s1); }
+.wish-list li::after { content: "✦"; display: block; color: var(--gold); font-size: .8rem; margin-top: var(--s1); opacity: .7; margin-top: var(--s0); }
+.wish-closing { font: 700 1.7rem/1.3 var(--hand); color: var(--gold-hi); margin: var(--s1) 0 0; }
+.wline { opacity: 0; transform: translateY(14px); transition: opacity 1s, transform 1s; }
+.wline.in { opacity: 1; transform: none; }
+
 /* letter */
 #letter { padding-top: var(--s3); }
 .envelope { position: relative; width: min(320px, 84vw); aspect-ratio: 1.618 / 1; margin: 0 auto; cursor: pointer; perspective: 800px; }
@@ -331,7 +342,7 @@ h3 { font-size: 1.618rem; }
 .sticker.left .bubble { left: 70%; } .sticker.right .bubble { right: 70%; }
 .sticker.talk .bubble { opacity: 1; transform: none; }
 .hero .sticker { top: 5%; height: clamp(140px, 40vw, 220px); }
-#letter .sticker { top: -30px; }
+#letter .sticker { top: auto; bottom: 10px; }
 .us { margin: 0 auto var(--s1); width: min(300px, 80vw); }
 .us img { width: 100%; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 10px 20px #000a); }
 .us figcaption { font: 700 1.8rem var(--hand); color: var(--gold-hi); }

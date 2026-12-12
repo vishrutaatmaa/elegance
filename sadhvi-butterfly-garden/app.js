@@ -573,6 +573,15 @@
 
   /* ---------- the letter ---------- */
   function buildLetterShell() {
+    const W = C.wish;
+    if (W && W.lines && W.lines.length) {
+      $("#wish").innerHTML =
+        `<p class="kicker">${esc(W.kicker || "")}</p><h2>${esc(W.title || "")}</h2>` +
+        `<ul class="wish-list">${W.lines.map((l) => `<li class="wline">${esc(l)}</li>`).join("")}</ul>` +
+        (W.closing ? `<p class="wish-closing wline">${esc(W.closing)}</p>` : "");
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .3 });
+      $$(".wline", $("#wish")).forEach((l) => io.observe(l));
+    } else $("#wish").remove();
     $(".env-seal").innerHTML = butterfly(["#fff6d6", "#f6dd8f", "#a67c2b"], true);
     const env = $("#envelope");
     const open = () => {
