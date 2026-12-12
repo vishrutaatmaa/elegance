@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071330" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>For Sadhvi 🦋</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦋</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+
+  <!-- ambient background: golden spiral + gold dust -->
+  <svg id="spiral" aria-hidden="true"></svg>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div id="ambient" aria-hidden="true"></div>
+
+  <!-- ============ COUNTDOWN ============ -->
+  <section id="countdown" class="screen" hidden>
+    <div class="cocoon-wrap"><div class="cocoon"></div></div>
+    <h1 class="cd-title"></h1>
+    <p class="cd-sub"></p>
+    <div class="cd-clock">
+      <div><span data-u="d">0</span><small>days</small></div>
+      <div><span data-u="h">0</span><small>hours</small></div>
+      <div><span data-u="m">0</span><small>minutes</small></div>
+      <div><span data-u="s">0</span><small>seconds</small></div>
+    </div>
+  </section>
+
+  <!-- ============ GATE ============ -->
+  <section id="gate" class="screen" hidden>
+    <div class="cocoon-wrap"><div class="cocoon"></div><div class="emerge"></div></div>
+    <p class="kicker">a garden is waiting for</p>
+    <h1 class="gate-name"></h1>
+    <form id="gate-form" autocomplete="off">
+      <label for="gate-input" class="gate-q"></label>
+      <input id="gate-input" type="text" inputmode="text" placeholder="your answer" />
+      <button type="submit" class="btn gold">Open</button>
+      <p class="gate-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- ============ THE GARDEN ============ -->
+  <main id="garden" hidden>
+
+    <button id="music-btn" class="music-btn" aria-label="Play or pause music" hidden>
+      <span class="eq"><i></i><i></i><i></i></span>
+    </button>
+
+    <header id="hero" class="hero">
+      <p class="kicker hero-kicker"></p>
+      <h1 class="hero-title"></h1>
+      <p class="hero-sub"></p>
+      <div class="hero-butterfly"></div>
+      <a href="#childhood" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </header>
+
+    <div class="note-slot"></div>
+
+    <section id="childhood" class="section reveal" hidden>
+      <p class="kicker">chapter one</p>
+      <h2>Little Sadhvi</h2>
+      <p class="lead">Before I knew you. Before the cheeks were legally mine.</p>
+      <div class="polaroids" id="childhood-grid"></div>
+    </section>
+
+    <section id="story" class="section">
+      <p class="kicker reveal">the golden path</p>
+      <h2 class="reveal">Our story so far</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <div class="note-slot"></div>
+
+    <section id="certificate" class="section reveal">
+      <div class="cert">
+        <div class="cert-inner">
+          <p class="cert-kicker">Official document · Do not fold</p>
+          <h2 class="cert-title"></h2>
+          <p class="cert-body"></p>
+          <div class="cert-row">
+            <div class="cert-stamp"><span class="stamp-text"></span></div>
+            <div class="cert-sigs">
+              <p><span class="sig sig-signed"></span><small>Signed by</small></p>
+              <p><span class="sig sig-witness"></span><small>Witness</small></p>
+              <p><span class="cert-date"></span><small>Date</small></p>
+            </div>
+          </div>
+          <p class="cert-footer"></p>
+          <button class="btn ghost" id="cert-object">I object</button>
+          <p class="cert-objection" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="note-slot"></div>
+
+    <section id="catch" class="section reveal">
+      <p class="kicker">a little game</p>
+      <h2>Catch 18 butterflies</h2>
+      <p class="lead">One for every year of you. Each one carries something.</p>
+      <div class="jar"><div class="jar-dots" id="jar-dots"></div><span id="jar-count">0 / 18</span></div>
+      <div class="stage" id="stage">
+        <button class="btn gold stage-start" id="game-start">Start catching</button>
+      </div>
+    </section>
+
+    <div class="note-slot"></div>
+
+    <section id="quiz" class="section reveal">
+      <p class="kicker">very serious examination</p>
+      <h2>The Sadhvi Board Exam</h2>
+      <p class="lead">Pass marks: all of them.</p>
+      <div class="quiz-card" id="quiz-card">
+        <p class="quiz-progress" id="quiz-progress"></p>
+        <h3 class="quiz-q" id="quiz-q"></h3>
+        <div class="quiz-options" id="quiz-options"></div>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        <button class="btn gold" id="quiz-next" hidden>Next</button>
+      </div>
+    </section>
+
+    <div class="note-slot"></div>
+
+    <section id="cake" class="section reveal">
+      <p class="kicker">make a wish first</p>
+      <h2>Blow out your candles</h2>
+      <p class="lead">Blow at your phone, or tap each flame.</p>
+      <div class="cake-wrap">
+        <div class="candles" id="candles"></div>
+        <div class="cake">
+          <div class="tier top"><span class="drip"></span></div>
+          <div class="tier mid"><span class="cake-name"></span></div>
+          <div class="tier bottom"></div>
+          <div class="plate"></div>
+        </div>
+      </div>
+      <div class="cake-actions">
+        <button class="btn gold" id="mic-btn">Blow with the mic</button>
+        <button class="btn ghost" id="blow-btn">Just blow them all</button>
+      </div>
+      <p class="cake-msg" id="cake-msg" aria-live="polite"></p>
+    </section>
+
+    <section id="letter" class="section" hidden>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-front"><span>for Sadhvi</span></div>
+        <div class="env-seal"></div>
+      </div>
+      <p class="env-hint">tap to open</p>
+      <article class="paper" id="paper" hidden></article>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-butterfly"></div>
+      <p>made with too much love, by <span class="from-name"></span></p>
+    </footer>
+  </main>
+
+  <!-- shared popup for notes and butterflies -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" aria-label="Close">×</button>
+      <img class="modal-img" alt="" hidden />
+      <p class="modal-text"></p>
+    </div>
+  </div>
+
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <audio id="bg-audio" loop preload="none"></audio>
+  <audio id="finale-audio" preload="none"></audio>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
